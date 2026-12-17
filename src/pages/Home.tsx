@@ -47,7 +47,7 @@ export default function Home() {
         </div>
 
         <div className="relative w-full h-[280px] sm:h-[340px] lg:h-full flex items-center justify-center lg:justify-end">
-          <HeroSlideshow images={['/Ava1.jpg', '/ava2.jpg', '/ava3.jpg']} />
+          <HeroSlideshow images={['/Ava1.jpg', '/sushi.jpg', '/download.jpg']} />
         </div>
       </div>
     </div>
