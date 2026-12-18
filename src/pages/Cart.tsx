@@ -6,6 +6,7 @@ import { pickupOrderApi } from '../api/pickupOrderApi'
 import { getPickupTimeOptions, isClosedOnDate, formatDateDDMMYYYY, todayIso } from '../utils/businessHours'
 import { apiErrorMessage } from '../utils/apiError'
 import { isValidPhone } from '../utils/validation'
+import { FormPrivacyNotice } from '../components/LegalLinks'
 
 export default function Cart() {
   const { t, i18n } = useTranslation()
@@ -259,6 +260,8 @@ export default function Cart() {
           >
             {submitting ? '...' : t('cart.placeOrder')}
           </button>
+
+          <FormPrivacyNotice />
         </form>
       </div>
     </div>

@@ -137,5 +137,11 @@
   "order": {
     "title": "ORDER ONLINE",
     "backToOrder": "Back to ordering"
+  },
+  "legal": {
+    "impressum": "Legal notice",
+    "privacy": "Privacy policy",
+    "formNotice": "We only use your details to process this. Learn more in our",
+    "privacyLink": "privacy policy"
   }
 }

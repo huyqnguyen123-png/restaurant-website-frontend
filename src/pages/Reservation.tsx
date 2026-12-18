@@ -5,6 +5,7 @@ import { reservationApi } from '../api/reservationApi'
 import { getReservationTimeOptions, isClosedOnDate, formatDateDDMMYYYY, todayIso } from '../utils/businessHours'
 import { apiErrorMessage } from '../utils/apiError'
 import { isValidPhone } from '../utils/validation'
+import { FormPrivacyNotice } from '../components/LegalLinks'
 
 export default function ReservationPage() {
   const { t } = useTranslation()
@@ -252,6 +253,8 @@ export default function ReservationPage() {
           >
             {submitting ? '...' : t('reservation.confirmButton')}
           </button>
+
+          <FormPrivacyNotice />
         </form>
 
       </div>

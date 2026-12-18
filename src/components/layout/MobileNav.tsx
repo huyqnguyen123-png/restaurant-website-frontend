@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { NavLink, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useCart } from '../../context/useCart'
+import LegalLinks from '../LegalLinks'
 
 export default function MobileNav() {
   const { t, i18n } = useTranslation()
@@ -138,6 +139,7 @@ export default function MobileNav() {
               >
                 {t('nav.bookTable')}
               </Link>
+              <LegalLinks onNavigate={() => setOpen(false)} className="justify-center mt-4" />
             </div>
           </div>
         </div>,

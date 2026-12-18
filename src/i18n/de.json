@@ -137,5 +137,11 @@
   "order": {
     "title": "ONLINE BESTELLEN",
     "backToOrder": "Zurück zur Bestellung"
+  },
+  "legal": {
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "formNotice": "Ihre Angaben verwenden wir nur zur Bearbeitung. Mehr dazu in der",
+    "privacyLink": "Datenschutzerklärung"
   }
 }

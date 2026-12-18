@@ -16,7 +16,7 @@ export default function Home() {
           <h1 
             className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-8xl leading-[0.95] lg:leading-[0.95] mb-4 sm:mb-6"
             style={{ 
-              fontFamily: '"Fraunces", serif',
+              fontFamily: 'var(--font-hero)',
               fontOpticalSizing: 'auto',
               fontWeight: 600
             }}

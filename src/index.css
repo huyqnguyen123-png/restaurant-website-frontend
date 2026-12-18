@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap');
 
 @theme {
   --color-background: #000000;
@@ -9,9 +8,11 @@
   --color-primary-dark: #b91c1c;
   --color-border-subtle: #2a2a2a;
 
+  /* Fonts are bundled with the site (see main.tsx), not loaded from
+     Google's servers — no visitor IP addresses go to Google (DSGVO). */
   --font-display: "Cormorant Garamond", serif;
-  --font-hero: "Fraunces", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-hero: "Fraunces Variable", serif;
+  --font-sans: "Inter Variable", sans-serif;
 }
 
 body {

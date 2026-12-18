@@ -10,6 +10,8 @@ import ReservationSuccess from './pages/ReservationSuccess'
 import About from './pages/About'
 import Gallery from './pages/Gallery'
 import Contact from './pages/Contact'
+import Impressum from './pages/Impressum'
+import Datenschutz from './pages/Datenschutz'
 import { CartProvider } from './context/CartContext'
 import { MenuNavProvider } from './context/MenuNavContext'
 
@@ -38,6 +40,8 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/impressum" element={<Impressum />} />
+              <Route path="/datenschutz" element={<Datenschutz />} />
             </Route>
           </Routes>
         </BrowserRouter>
