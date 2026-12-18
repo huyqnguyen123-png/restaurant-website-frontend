@@ -8,7 +8,7 @@ export const LEGAL_INFO = {
   businessName: 'KIBI – Asian Cuisine',
   // Vollständiger Vor- und Nachname des Inhabers / der Inhaberin
   // (bei einer GmbH/UG: Firmenname und Geschäftsführer/in).
-  ownerName: '',
+  ownerName: 'Thang Tran',
   // z. B. 'Einzelunternehmen', 'GmbH', 'UG (haftungsbeschränkt)'
   legalForm: '',
   // Nur bei Eintrag im Handelsregister, z. B. 'Amtsgericht Offenbach am Main, HRB 12345'
