@@ -83,7 +83,7 @@ export function formatDateDDMMYYYY(isoDate: string): string {
 }
 
 const PICKUP_TIME_STEP_MINUTES = 15
-const PICKUP_MIN_LEAD_MINUTES = 20
+const PICKUP_MIN_LEAD_MINUTES = 30
 const PICKUP_CLOSING_BUFFER_MINUTES = 15
 
 function todayIso(): string {
@@ -91,7 +91,7 @@ function todayIso(): string {
 }
 
 // Generates valid pickup time slots for a given date — within the day's
-// shifts, and additionally excludes any slot less than 20 minutes from now
+// shifts, and additionally excludes any slot less than 30 minutes from now
 // if the selected date is today (matches the same rule enforced server-side).
 export function getPickupTimeOptions(dateStr: string): string[] {
   const shifts = getShiftsForDate(dateStr)
