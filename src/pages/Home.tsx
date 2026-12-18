@@ -32,7 +32,7 @@ export default function Home() {
             {t('home.description')}
           </p>
           
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-6 lg:gap-8">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
             <Link
               to="/reservation"
               className="bg-[#CC1C1C] hover:bg-[#a51515] transition-colors text-white text-[11px] tracking-[0.15em] sm:tracking-[0.2em] font-bold px-6 py-4 sm:px-9 uppercase rounded-none whitespace-nowrap text-center"
@@ -40,10 +40,10 @@ export default function Home() {
               {t('home.makeReservation')}
             </Link>
             <Link
-              to="/menu"
-              className="text-white hover:text-[#CC1C1C] transition-colors text-[11px] tracking-[0.15em] sm:tracking-[0.2em] font-bold uppercase whitespace-nowrap text-center py-4 sm:py-0"
+              to="/order"
+              className="border border-white/30 hover:border-[#CC1C1C] hover:text-[#CC1C1C] transition-colors text-white text-[11px] tracking-[0.15em] sm:tracking-[0.2em] font-bold px-6 py-4 sm:px-9 uppercase rounded-none whitespace-nowrap text-center"
             >
-              {t('home.viewMenu')} <span aria-hidden="true" className="lg:hidden">→</span>
+              {t('home.orderOnline')}
             </Link>
           </div>
         </div>
