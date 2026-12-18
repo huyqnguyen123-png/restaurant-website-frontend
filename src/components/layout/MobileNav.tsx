@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useCart } from '../../context/CartContext'
+import { useCart } from '../../context/useCart'
 
 export default function MobileNav() {
   const { t, i18n } = useTranslation()

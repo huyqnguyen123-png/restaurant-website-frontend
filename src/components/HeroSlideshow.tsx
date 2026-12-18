@@ -9,6 +9,20 @@ export default function HeroSlideshow({ images }: HeroSlideshowProps) {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState(0)
 
+  // Auto-advance every 5 seconds; restarts whenever the slide changes
+  // (also after a manual swipe). Must run before the early return below —
+  // hooks have to be called on every render.
+  useEffect(() => {
+    if (images.length <= 1) return
+
+    const timer = setTimeout(() => {
+      setDirection(1)
+      setIndex((i) => (i + 1) % images.length)
+    }, 5000)
+
+    return () => clearTimeout(timer)
+  }, [index, images.length])
+
   if (images.length === 0) return null
 
   const goTo = (newIndex: number, dir: number) => {
@@ -21,16 +35,6 @@ export default function HeroSlideshow({ images }: HeroSlideshowProps) {
     if (info.offset.x < -threshold) goTo(index + 1, 1)
     else if (info.offset.x > threshold) goTo(index - 1, -1)
   }
-
-  useEffect(() => {
-    if (images.length <= 1) return
-
-    const timer = setTimeout(() => {
-      goTo(index + 1, 1)
-    }, 5000)
-
-    return () => clearTimeout(timer)
-  }, [index, images.length])
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between">

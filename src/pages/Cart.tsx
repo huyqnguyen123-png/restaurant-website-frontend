@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/useCart'
 import { pickupOrderApi } from '../api/pickupOrderApi'
-import { getPickupTimeOptions, isClosedOnDate, formatDateDDMMYYYY } from '../utils/businessHours'
+import { getPickupTimeOptions, isClosedOnDate, formatDateDDMMYYYY, todayIso } from '../utils/businessHours'
+import { apiErrorMessage } from '../utils/apiError'
 import { isValidPhone } from '../utils/validation'
-
-function todayIsoDate(): string {
-  return new Date().toISOString().split('T')[0]
-}
 
 export default function Cart() {
   const { t, i18n } = useTranslation()
@@ -27,9 +24,11 @@ export default function Cart() {
   const closed = date !== '' && isClosedOnDate(date)
   const timeOptions = date !== '' && !closed ? getPickupTimeOptions(date) : []
 
-  useEffect(() => {
+  // A new date has different time slots, so the old time choice is dropped.
+  const changeDate = (value: string) => {
+    setDate(value)
     setTime('')
-  }, [date])
+  }
 
   const openDatePicker = () => {
     const input = dateInputRef.current
@@ -79,8 +78,8 @@ export default function Cart() {
           total: response.totalAmount,
         },
       })
-    } catch (err: any) {
-      setError(err?.response?.data?.error || 'Something went wrong. Please try again.')
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Something went wrong. Please try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -186,8 +185,8 @@ export default function Cart() {
                   ref={dateInputRef}
                   type="date"
                   value={date}
-                  min={todayIsoDate()}
-                  onChange={(e) => setDate(e.target.value)}
+                  min={todayIso()}
+                  onChange={(e) => changeDate(e.target.value)}
                   className="absolute inset-0 w-full h-full opacity-0 pointer-events-none"
                   required
                   tabIndex={-1}

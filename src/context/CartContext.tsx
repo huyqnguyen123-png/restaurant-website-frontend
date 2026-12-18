@@ -1,26 +1,8 @@
-import { createContext, useContext, useState } from 'react'
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { MenuItem } from '../types/menu'
-
-export interface CartItem {
-  menuItemId: number
-  nameEn: string
-  nameDe: string | null
-  price: number
-  quantity: number
-}
-
-interface CartContextValue {
-  items: CartItem[]
-  addItem: (menuItem: MenuItem, quantity: number) => void
-  removeItem: (menuItemId: number) => void
-  updateQuantity: (menuItemId: number, quantity: number) => void
-  clearCart: () => void
-  totalItemCount: number
-  subtotal: number
-}
-
-const CartContext = createContext<CartContextValue | undefined>(undefined)
+import { CartContext } from './useCart'
+import type { CartItem } from './useCart'
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
@@ -75,12 +57,4 @@ export function CartProvider({ children }: { children: ReactNode }) {
       {children}
     </CartContext.Provider>
   )
-}
-
-export function useCart() {
-  const context = useContext(CartContext)
-  if (!context) {
-    throw new Error('useCart must be used within a CartProvider')
-  }
-  return context
 }

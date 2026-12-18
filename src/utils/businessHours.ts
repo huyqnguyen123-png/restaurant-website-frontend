@@ -86,8 +86,14 @@ const PICKUP_TIME_STEP_MINUTES = 15
 const PICKUP_MIN_LEAD_MINUTES = 30
 const PICKUP_CLOSING_BUFFER_MINUTES = 15
 
-function todayIso(): string {
-  return new Date().toISOString().split('T')[0]
+// Today's date as YYYY-MM-DD in the visitor's local time. Not
+// toISOString(), which is UTC — in Germany that still says "yesterday"
+// until 01:00/02:00, so late-evening visitors got the wrong day.
+export function todayIso(): string {
+  const now = new Date()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${now.getFullYear()}-${month}-${day}`
 }
 
 // Generates valid pickup time slots for a given date — within the day's

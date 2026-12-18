@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { menuApi } from '../api/menuApi'
 import type { MenuItem } from '../types/menu'
-import { useMenuNav } from '../context/MenuNavContext'
+import { useMenuNav } from '../context/useMenuNav'
 import { sortCategories } from '../utils/categoryOrder'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/useCart'
 
 interface MenuProps {
   // 'view': browse-only menu (no ordering). 'order': same list with add

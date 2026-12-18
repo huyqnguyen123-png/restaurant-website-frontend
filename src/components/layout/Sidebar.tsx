@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { useMenuNav } from '../../context/MenuNavContext'
+import { useMenuNav } from '../../context/useMenuNav'
 
 export default function Sidebar() {
   const { t } = useTranslation()

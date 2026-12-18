@@ -1,18 +1,6 @@
-import { createContext, useContext, useState } from 'react'
+import { useState } from 'react'
 import type { ReactNode } from 'react'
-
-interface MenuNavContextValue {
-  categories: string[]
-  activeCategory: string
-  setCategories: (categories: string[]) => void
-  setActiveCategory: (category: string) => void
-  // True while the Menu page is mounted — lets the Sidebar know it should
-  // show the category list instead of the main navigation.
-  onMenuPage: boolean
-  setOnMenuPage: (value: boolean) => void
-}
-
-const MenuNavContext = createContext<MenuNavContextValue | undefined>(undefined)
+import { MenuNavContext } from './useMenuNav'
 
 export function MenuNavProvider({ children }: { children: ReactNode }) {
   const [categories, setCategories] = useState<string[]>([])
@@ -26,12 +14,4 @@ export function MenuNavProvider({ children }: { children: ReactNode }) {
       {children}
     </MenuNavContext.Provider>
   )
-}
-
-export function useMenuNav() {
-  const context = useContext(MenuNavContext)
-  if (!context) {
-    throw new Error('useMenuNav must be used within a MenuNavProvider')
-  }
-  return context
 }

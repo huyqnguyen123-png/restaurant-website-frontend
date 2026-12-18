@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { menuApi } from '../api/menuApi'
 import type { MenuItem } from '../types/menu'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/useCart'
 
 export default function MenuDetail() {
   const { id } = useParams<{ id: string }>()

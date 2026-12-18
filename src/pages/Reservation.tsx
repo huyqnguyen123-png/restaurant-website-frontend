@@ -1,14 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { reservationApi } from '../api/reservationApi'
-import { getReservationTimeOptions, isClosedOnDate, formatDateDDMMYYYY } from '../utils/businessHours'
+import { getReservationTimeOptions, isClosedOnDate, formatDateDDMMYYYY, todayIso } from '../utils/businessHours'
+import { apiErrorMessage } from '../utils/apiError'
 import { isValidPhone } from '../utils/validation'
-
-function todayIsoDate(): string {
-  const now = new Date()
-  return now.toISOString().split('T')[0]
-}
 
 export default function ReservationPage() {
   const { t } = useTranslation()
@@ -39,9 +35,11 @@ export default function ReservationPage() {
   const closed = date !== '' && isClosedOnDate(date)
   const timeOptions = date !== '' && !closed ? getReservationTimeOptions(date) : []
 
-  useEffect(() => {
+  // A new date has different time slots, so the old time choice is dropped.
+  const changeDate = (value: string) => {
+    setDate(value)
     setTime('')
-  }, [date])
+  }
 
   const phoneValid = isValidPhone(phone)
 
@@ -72,8 +70,8 @@ export default function ReservationPage() {
       navigate('/reservation/success', {
         state: { customerName, date, time, partySize },
       })
-    } catch (err: any) {
-      setError(err?.response?.data?.error || 'Something went wrong. Please try again or call us directly.')
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Something went wrong. Please try again or call us directly.'))
     } finally {
       setSubmitting(false)
     }
@@ -145,8 +143,8 @@ export default function ReservationPage() {
                   ref={dateInputRef}
                   type="date"
                   value={date}
-                  min={todayIsoDate()}
-                  onChange={(e) => setDate(e.target.value)}
+                  min={todayIso()}
+                  onChange={(e) => changeDate(e.target.value)}
                   className="absolute inset-0 w-full h-full opacity-0 pointer-events-none"
                   required
                   tabIndex={-1}

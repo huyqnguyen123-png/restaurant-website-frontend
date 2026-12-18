@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import Sidebar from './Sidebar'
 import MobileNav from './MobileNav'
-import { useCart } from '../../context/CartContext'
+import { useCart } from '../../context/useCart'
 
 export default function Layout() {
   const { t, i18n } = useTranslation()
