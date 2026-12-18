@@ -82,9 +82,8 @@ export default function Datenschutz() {
           ]}
         />
         <p>
-          Die Daten werden in unserer Datenbank gespeichert und an unser internes Kassensystem
-          übermittelt, damit unsere Mitarbeiter Ihre Bestellung zubereiten bzw. Ihre Reservierung
-          einplanen können. Über neue Bestellungen und Reservierungen werden die Geräte unserer
+          Die Daten werden in unserer Datenbank gespeichert, damit unsere Mitarbeiter Ihre
+          Bestellung zubereiten bzw. Ihre Reservierung einplanen können. Über neue Bestellungen und Reservierungen werden die Geräte unserer
           Mitarbeiter per Push-Benachrichtigung informiert. Dafür nutzen wir Firebase Cloud
           Messaging von Google (Google Ireland Limited, Irland / Google LLC, USA); die Benachrichtigung
           enthält Ihren Namen sowie die Abhol- bzw. Reservierungszeit.
