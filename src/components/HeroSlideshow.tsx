@@ -38,7 +38,7 @@ export default function HeroSlideshow({ images }: HeroSlideshowProps) {
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between">
-      <div className="relative w-full h-[90%] lg:aspect-[4/3] lg:h-auto lg:max-h-full overflow-hidden bg-[#0a0a0a]">
+      <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] lg:h-auto lg:max-h-full overflow-hidden bg-[#0a0a0a]">
         <AnimatePresence initial={false} custom={direction} mode="wait">
           <motion.img
             key={index}
@@ -56,10 +56,13 @@ export default function HeroSlideshow({ images }: HeroSlideshowProps) {
             className="absolute inset-0 w-full h-full object-cover cursor-grab active:cursor-grabbing"
           />
         </AnimatePresence>
+        {/* Phones: fade the photo's bottom edge into the page background. */}
+        <div className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent z-10" />
       </div>
 
       {images.length > 1 && (
-        <div className="absolute bottom-4 left-6 flex items-center gap-4 z-20">
+        // Phones: centred under the photo. Desktop: bottom-left as before.
+        <div className="flex justify-center pt-3 lg:pt-0 lg:absolute lg:bottom-4 lg:left-6 lg:justify-start items-center gap-4 z-20">
           {images.map((_, i) => (
             <button
               key={i}
