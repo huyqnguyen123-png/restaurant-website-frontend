@@ -15,8 +15,8 @@
     "titleLine1": "KIBI",
     "titleLine2": "FLAVOUR",
     "description": "Embark on a culinary journey across Asia, where authentic flavors, handcrafted sushi, and premium ingredients come together in every dish.",
-    "makeReservation": "MAKE A RESERVATION",
-    "orderOnline": "ORDER ONLINE"
+    "makeReservation": "Book a table",
+    "orderOnline": "Order online"
   },
   "menu": {
     "title": "OUR MENU",
