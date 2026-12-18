@@ -136,7 +136,8 @@
   },
   "order": {
     "title": "ONLINE BESTELLEN",
-    "backToOrder": "Zurück zur Bestellung"
+    "backToOrder": "Zurück zur Bestellung",
+    "dineInOnly": "Nur im Restaurant erhältlich – nicht zum Mitnehmen."
   },
   "legal": {
     "impressum": "Impressum",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
@@ -6,6 +6,7 @@ import { menuApi } from '../api/menuApi'
 import type { MenuItem } from '../types/menu'
 import { useMenuNav } from '../context/useMenuNav'
 import { sortCategories } from '../utils/categoryOrder'
+import { prepareMenuItems } from '../utils/menuRules'
 import { useCart } from '../context/useCart'
 
 interface MenuProps {
@@ -25,15 +26,20 @@ export default function Menu({ mode = 'view' }: MenuProps) {
   useEffect(() => {
     menuApi
       .getAll()
-      .then((data) => {
-        setItems(data)
-        const uniqueCategories = Array.from(
-          new Set(data.map((i) => i.category).filter((c): c is string => !!c))
-        )
-        setCategories(sortCategories(uniqueCategories))
-      })
+      .then(setItems)
       .finally(() => setLoading(false))
-  }, [setCategories])
+  }, [])
+
+  // Merged categories; the order page leaves out dine-in-only items
+  // (wine, shots, hot drinks), which also drops their now-empty categories.
+  const visibleItems = useMemo(() => prepareMenuItems(items, ordering), [items, ordering])
+
+  useEffect(() => {
+    const uniqueCategories = Array.from(
+      new Set(visibleItems.map((i) => i.category).filter((c): c is string => !!c))
+    )
+    setCategories(sortCategories(uniqueCategories))
+  }, [visibleItems, setCategories])
 
   useEffect(() => {
     setOnMenuPage(true)
@@ -42,7 +48,7 @@ export default function Menu({ mode = 'view' }: MenuProps) {
   }, [setOnMenuPage, setActiveCategory])
 
   const filteredItems =
-    activeCategory === 'all' ? items : items.filter((i) => i.category === activeCategory)
+    activeCategory === 'all' ? visibleItems : visibleItems.filter((i) => i.category === activeCategory)
 
   const displayName = (item: MenuItem) =>
     i18n.language === 'de' && item.nameDe ? item.nameDe : item.nameEn

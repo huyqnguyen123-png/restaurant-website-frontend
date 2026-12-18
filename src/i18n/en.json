@@ -136,7 +136,8 @@
   },
   "order": {
     "title": "ORDER ONLINE",
-    "backToOrder": "Back to ordering"
+    "backToOrder": "Back to ordering",
+    "dineInOnly": "Only available in the restaurant – not for takeaway."
   },
   "legal": {
     "impressum": "Legal notice",

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { menuApi } from '../api/menuApi'
 import type { MenuItem } from '../types/menu'
 import { useCart } from '../context/useCart'
+import { isTakeawayAvailable } from '../utils/menuRules'
 
 export default function MenuDetail() {
   const { id } = useParams<{ id: string }>()
@@ -68,8 +69,11 @@ export default function MenuDetail() {
             </div>
           )}
 
-          {/* On phones the quantity stepper and button are pinned to the
-              bottom of the screen so they're always within thumb reach. */}
+          {!isTakeawayAvailable(item) ? (
+            <p className="text-gray-400 border border-border-subtle rounded-lg p-4">{t('order.dineInOnly')}</p>
+          ) : (
+          /* On phones the quantity stepper and button are pinned to the
+              bottom of the screen so they're always within thumb reach. */
           <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-xl border-t border-border-subtle lg:static lg:z-auto lg:block lg:p-0 lg:bg-transparent lg:backdrop-blur-none lg:border-0">
             <p className="hidden lg:block text-sm text-gray-400 mb-2">{t('menu.quantity')}</p>
             <div className="flex items-center gap-2 lg:gap-4 lg:mb-8 shrink-0">
@@ -97,6 +101,7 @@ export default function MenuDetail() {
               {t('menu.addToOrder')} · €{(item.price * quantity).toFixed(2)}
             </button>
           </div>
+          )}
         </div>
       </div>
     </div>
