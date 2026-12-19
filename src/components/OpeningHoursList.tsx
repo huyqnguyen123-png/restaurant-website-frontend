@@ -20,24 +20,47 @@ const REFERENCE_DATES = [
   '2026-01-11', // Sunday
 ]
 
-export default function OpeningHoursList() {
+function hoursText(index: number, closed: string): string {
+  const shifts = getShiftsForDate(REFERENCE_DATES[index])
+  return shifts.length === 0 ? closed : shifts.map((s) => `${s.open}–${s.close}`).join(', ')
+}
+
+// compact: days in a row with the same hours share one line ("Di–Do"),
+// for small spaces such as the footer.
+export default function OpeningHoursList({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation()
+  const closed = t('days.closed')
+
+  if (compact) {
+    const groups: { from: number; to: number; text: string }[] = []
+    DAY_KEYS.forEach((_, index) => {
+      const text = hoursText(index, closed)
+      const last = groups[groups.length - 1]
+      if (last && last.text === text) last.to = index
+      else groups.push({ from: index, to: index, text })
+    })
+    const short = (i: number) => t(`daysShort.${DAY_KEYS[i]}`)
+
+    return (
+      <ul className="flex flex-col gap-1">
+        {groups.map((g) => (
+          <li key={g.from} className="flex justify-between text-[13px] gap-4">
+            <span className="text-gray-400">{g.from === g.to ? short(g.from) : `${short(g.from)}–${short(g.to)}`}</span>
+            <span className="font-medium text-right whitespace-nowrap">{g.text}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 
   return (
     <ul className="flex flex-col gap-1.5">
-      {DAY_KEYS.map((dayKey, index) => {
-        const shifts = getShiftsForDate(REFERENCE_DATES[index])
-        return (
-          <li key={dayKey} className="flex justify-between text-sm gap-4">
-            <span className="text-gray-400">{t(`days.${dayKey}`)}</span>
-            <span className="font-medium text-right whitespace-nowrap">
-              {shifts.length === 0
-                ? t('days.closed')
-                : shifts.map((s) => `${s.open}–${s.close}`).join(', ')}
-            </span>
-          </li>
-        )
-      })}
+      {DAY_KEYS.map((dayKey, index) => (
+        <li key={dayKey} className="flex justify-between text-sm gap-4">
+          <span className="text-gray-400">{t(`days.${dayKey}`)}</span>
+          <span className="font-medium text-right whitespace-nowrap">{hoursText(index, closed)}</span>
+        </li>
+      ))}
     </ul>
   )
 }
