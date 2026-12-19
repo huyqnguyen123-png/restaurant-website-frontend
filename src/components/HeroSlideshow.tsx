@@ -13,17 +13,6 @@ interface HeroSlideshowProps {
   slides: HeroSlide[]
 }
 
-// Every edge fades to transparent so the photo melts into the black page
-// instead of sitting in a hard-edged box (two linear fades, intersected).
-const EDGE_FADE =
-  'linear-gradient(to right, transparent, #000 22%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent)'
-const maskStyle = {
-  maskImage: EDGE_FADE,
-  WebkitMaskImage: EDGE_FADE,
-  maskComposite: 'intersect',
-  WebkitMaskComposite: 'source-in',
-} as const
-
 export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
   const [index, setIndex] = useState(0)
 
@@ -55,8 +44,7 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.2}
         onDragEnd={handleDragEnd}
-        className="relative w-full aspect-[6/5] sm:aspect-[16/11] lg:aspect-auto lg:h-full overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y"
-        style={maskStyle}
+        className="relative w-full aspect-[6/5] sm:aspect-[16/11] lg:aspect-auto lg:h-full hero-fade overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y"
       >
         <AnimatePresence initial={false}>
           <motion.img
