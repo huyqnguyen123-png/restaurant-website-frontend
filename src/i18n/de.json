@@ -91,7 +91,8 @@
     "backToMenu": "Zurück zur Speisekarte",
     "ingredients": "Zutaten",
     "quantity": "Menge",
-    "addToOrder": "ZUR BESTELLUNG HINZUFÜGEN",
+    "addToOrder": "Zur Bestellung hinzufügen",
+    "addShort": "Hinzufügen",
     "viewCart": "Bestellung ansehen"
   },
   "about": {
@@ -126,7 +127,7 @@
     "guestsPlaceholder": "Anzahl der Gäste",
     "notesPlaceholder": "Besondere Wünsche (optional)",
     "closedOnDate": "Ungültiges Datum — an diesem Tag haben wir geschlossen.",
-    "confirmButton": "RESERVIERUNG BESTÄTIGEN",
+    "confirmButton": "Reservierung bestätigen",
     "invalidPhone": "Bitte geben Sie eine gültige Telefonnummer ein.",
     "notes": "Anmerkungen",
     "kicker": "Reservierung · 予約",
@@ -160,7 +161,7 @@
     "fullName": "Vollständiger Name",
     "message": "Nachricht",
     "messagePlaceholder": "Ihre Nachricht",
-    "sendButton": "NACHRICHT SENDEN"
+    "sendButton": "Nachricht senden"
   },
   "cart": {
     "yourOrder": "IHRE BESTELLUNG",
@@ -177,7 +178,7 @@
     "pickupTime": "Abholzeit",
     "timePlaceholder": "Uhrzeit auswählen",
     "closedThisDay": "Ungültiges Datum — an diesem Tag haben wir geschlossen.",
-    "placeOrder": "BESTELLUNG AUFGEBEN",
+    "placeOrder": "Bestellung aufgeben",
     "notes": "Anmerkungen",
     "notesPlaceholder": "Besondere Wünsche (optional)",
     "invalidPhone": "Bitte geben Sie eine gültige Telefonnummer ein."
@@ -193,15 +194,15 @@
     "closed": "Geschlossen"
   },
   "bookingSuccess": {
-    "title": "VIELEN DANK!",
+    "title": "Vielen Dank!",
     "message": "Ihr Tisch wurde erfolgreich reserviert. Wir freuen uns auf Ihren Besuch.",
-    "viewReservation": "RESERVIERUNG ANSEHEN",
-    "backToHome": "ZURÜCK ZUR STARTSEITE"
+    "viewReservation": "Reservierung ansehen",
+    "backToHome": "Zur Startseite"
   },
   "orderSuccess": {
-    "title": "VIELEN DANK!",
+    "title": "Vielen Dank!",
     "message": "Ihre Bestellung wurde erfolgreich aufgegeben. Wir freuen uns auf Ihren Besuch.",
-    "backToHome": "ZURÜCK ZUR STARTSEITE"
+    "backToHome": "Zur Startseite"
   },
   "order": {
     "title": "ONLINE BESTELLEN",

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import OpeningHoursList from '../components/OpeningHoursList'
 import { RESTAURANT_ADDRESS, RESTAURANT_PHONE, RESTAURANT_EMAIL } from '../utils/restaurantInfo'
+import { primaryButton } from '../components/ui/buttonStyles'
 
 export default function Contact() {
   const { t } = useTranslation()
@@ -92,8 +93,9 @@ export default function Contact() {
           <button
             type="submit"
             disabled={!isValid}
-            className="bg-primary hover:bg-primary-dark disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-semibold px-6 py-4 rounded"
+            className={`${primaryButton} w-full sm:w-auto sm:self-start`}
           >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.7} stroke="currentColor" className="w-[18px] h-[18px]" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" /></svg>
             {t('contact.sendButton')}
           </button>
         </form>

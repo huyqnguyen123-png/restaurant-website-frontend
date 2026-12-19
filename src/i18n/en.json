@@ -91,7 +91,8 @@
     "backToMenu": "Back to Menu",
     "ingredients": "Ingredients",
     "quantity": "Quantity",
-    "addToOrder": "ADD TO ORDER",
+    "addToOrder": "Add to order",
+    "addShort": "Add",
     "viewCart": "View order"
   },
   "about": {
@@ -126,7 +127,7 @@
     "guestsPlaceholder": "Number of guests",
     "notesPlaceholder": "Special requests (optional)",
     "closedOnDate": "Invalid date — we are closed on this day.",
-    "confirmButton": "CONFIRM RESERVATION",
+    "confirmButton": "Confirm reservation",
     "invalidPhone": "Please enter a valid phone number.",
     "notes": "Notes",
     "kicker": "Reservation · 予約",
@@ -160,7 +161,7 @@
     "fullName": "Full Name",
     "message": "Message",
     "messagePlaceholder": "Your message",
-    "sendButton": "SEND MESSAGE"
+    "sendButton": "Send message"
   },
   "cart": {
     "yourOrder": "YOUR ORDER",
@@ -177,7 +178,7 @@
     "pickupTime": "Pickup time",
     "timePlaceholder": "Select time",
     "closedThisDay": "Invalid date — we are closed on this day.",
-    "placeOrder": "PLACE ORDER",
+    "placeOrder": "Place order",
     "notes": "Notes",
     "notesPlaceholder": "Special requests (optional)",
     "invalidPhone": "Please enter a valid phone number."
@@ -193,15 +194,15 @@
     "closed": "Closed"
   },
   "bookingSuccess": {
-    "title": "THANK YOU!",
+    "title": "Thank you!",
     "message": "Your table has been successfully booked. We look forward to welcoming you.",
-    "viewReservation": "VIEW RESERVATION",
-    "backToHome": "BACK TO HOME"
+    "viewReservation": "View reservation",
+    "backToHome": "Back to home"
   },
   "orderSuccess": {
-    "title": "THANK YOU!",
+    "title": "Thank you!",
     "message": "Your order has been placed successfully. We look forward to seeing you.",
-    "backToHome": "BACK TO HOME"
+    "backToHome": "Back to home"
   },
   "order": {
     "title": "ORDER ONLINE",

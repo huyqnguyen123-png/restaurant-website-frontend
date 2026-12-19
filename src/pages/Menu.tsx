@@ -147,15 +147,18 @@ export default function Menu({ mode = 'view' }: MenuProps) {
         <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-background via-background/95 to-transparent">
           <Link
             to="/cart"
-            className="flex items-center justify-between w-full h-14 px-5 rounded-lg bg-primary active:bg-primary-dark text-white font-semibold shadow-lg shadow-black/40"
+            className="flex items-center justify-between w-full h-14 pl-2 pr-5 rounded-full bg-primary active:bg-primary-dark active:scale-[0.99] text-white font-semibold shadow-[0_12px_30px_-8px_rgba(220,38,38,0.7)] transition-all"
           >
             <span className="flex items-center gap-3">
-              <span className="min-w-7 h-7 px-2 rounded-full bg-white/20 flex items-center justify-center text-sm">
+              <span className="min-w-10 h-10 px-2 rounded-full bg-black/25 flex items-center justify-center text-sm tabular-nums">
                 {totalItemCount}
               </span>
               {t('menu.viewCart')}
             </span>
-            <span>€{subtotal.toFixed(2)}</span>
+            <span className="flex items-center gap-2 tabular-nums">
+              €{subtotal.toFixed(2)}
+              <span aria-hidden="true">→</span>
+            </span>
           </Link>
         </div>
       )}

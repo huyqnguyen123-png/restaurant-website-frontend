@@ -7,6 +7,7 @@ import { getPickupTimeOptions, isClosedOnDate, formatDateDDMMYYYY, todayIso } fr
 import { apiErrorMessage } from '../utils/apiError'
 import { isValidPhone } from '../utils/validation'
 import { FormPrivacyNotice } from '../components/LegalLinks'
+import { primaryButton } from '../components/ui/buttonStyles'
 
 export default function Cart() {
   const { t, i18n } = useTranslation()
@@ -92,9 +93,10 @@ export default function Cart() {
         <p className="text-gray-400 mb-6">{t('cart.empty')}</p>
         <Link
           to="/order"
-          className="inline-block bg-primary hover:bg-primary-dark transition-colors font-semibold px-6 py-3 rounded"
+          className={primaryButton}
         >
           {t('cart.backToMenu')}
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
     )
@@ -256,9 +258,10 @@ export default function Cart() {
           <button
             type="submit"
             disabled={!isValid || submitting}
-            className="bg-primary hover:bg-primary-dark disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-semibold px-6 py-4 rounded"
+            className={`${primaryButton} w-full mt-2`}
           >
-            {submitting ? '...' : t('cart.placeOrder')}
+            {submitting ? <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" aria-hidden="true" /> : <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.7} stroke="currentColor" className="w-[18px] h-[18px]" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" /></svg>}
+            {t('cart.placeOrder')}
           </button>
 
           <FormPrivacyNotice />

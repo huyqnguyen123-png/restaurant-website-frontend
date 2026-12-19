@@ -5,6 +5,7 @@ import { menuApi } from '../api/menuApi'
 import type { MenuItem } from '../types/menu'
 import { useCart } from '../context/useCart'
 import { isTakeawayAvailable, withMenuPhoto } from '../utils/menuRules'
+import { primaryButton } from '../components/ui/buttonStyles'
 
 export default function MenuDetail() {
   const { id } = useParams<{ id: string }>()
@@ -76,18 +77,19 @@ export default function MenuDetail() {
               bottom of the screen so they're always within thumb reach. */
           <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-xl border-t border-border-subtle lg:static lg:z-auto lg:block lg:p-0 lg:bg-transparent lg:backdrop-blur-none lg:border-0">
             <p className="hidden lg:block text-sm text-gray-400 mb-2">{t('menu.quantity')}</p>
-            <div className="flex items-center gap-2 lg:gap-4 lg:mb-8 shrink-0">
+            <div className="flex items-center h-[52px] p-1 rounded-full bg-surface border border-border-subtle lg:mb-8 shrink-0 lg:w-fit">
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="w-11 h-11 rounded bg-surface border border-border-subtle text-lg"
+                disabled={quantity <= 1}
+                className="w-11 h-11 rounded-full flex items-center justify-center text-xl text-white hover:bg-white/10 active:scale-90 disabled:text-gray-600 disabled:hover:bg-transparent transition"
                 aria-label="Decrease quantity"
               >
                 −
               </button>
-              <span className="text-lg font-semibold w-6 text-center">{quantity}</span>
+              <span className="text-lg font-semibold w-8 text-center tabular-nums">{quantity}</span>
               <button
                 onClick={() => setQuantity((q) => q + 1)}
-                className="w-11 h-11 rounded bg-surface border border-border-subtle text-lg"
+                className="w-11 h-11 rounded-full flex items-center justify-center text-xl text-white hover:bg-white/10 active:scale-90 transition"
                 aria-label="Increase quantity"
               >
                 +
@@ -96,9 +98,12 @@ export default function MenuDetail() {
 
             <button
               onClick={handleAddToOrder}
-              className="flex-1 lg:flex-none w-full lg:w-auto min-h-12 bg-primary hover:bg-primary-dark transition-colors text-sm lg:text-base leading-tight font-semibold px-3 lg:px-8 py-2 rounded"
+              className={`${primaryButton} flex-1 lg:flex-none !px-5 lg:!px-8 whitespace-nowrap`}
             >
-              {t('menu.addToOrder')} · €{(item.price * quantity).toFixed(2)}
+              <span className="lg:hidden">{t('menu.addShort')}</span>
+              <span className="hidden lg:inline">{t('menu.addToOrder')}</span>
+              <span className="opacity-60" aria-hidden="true">·</span>
+              <span className="tabular-nums">€{(item.price * quantity).toFixed(2)}</span>
             </button>
           </div>
           )}
