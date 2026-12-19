@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
@@ -46,6 +46,17 @@ export default function Menu({ mode = 'view' }: MenuProps) {
     setActiveCategory('all')
     return () => setOnMenuPage(false)
   }, [setOnMenuPage, setActiveCategory])
+
+  // Picking a category jumps back to the top so the new list starts in
+  // view, wherever the visitor had scrolled to. Phones scroll the window,
+  // desktop scrolls <main>, so do both.
+  const lastCategory = useRef(activeCategory)
+  useEffect(() => {
+    if (lastCategory.current === activeCategory) return
+    lastCategory.current = activeCategory
+    window.scrollTo(0, 0)
+    document.querySelector('main')?.scrollTo(0, 0)
+  }, [activeCategory])
 
   const filteredItems =
     activeCategory === 'all' ? visibleItems : visibleItems.filter((i) => i.category === activeCategory)
