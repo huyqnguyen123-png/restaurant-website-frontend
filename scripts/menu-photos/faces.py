@@ -2,7 +2,7 @@ import sys, numpy as np, cv2, json
 R, out = sys.argv[1], sys.argv[2]
 # approx front-face centre (orig px) and search radius
 SEED = {'C30':(1744,1873,750),'C31.1':(1938,1744,560),'C32.1':(1809,1873,600),
-        'C34':(1615,2067,750),'C35':(1163,1615,700)}
+        'C34':(1615,2067,750),'C35':(1163,1615,700),'C33.1':(1560,1930,650)}
 res = {}; tiles = []
 for n,(cx,cy,r) in SEED.items():
     img = cv2.imread(f'{R}/{n}.JPG')

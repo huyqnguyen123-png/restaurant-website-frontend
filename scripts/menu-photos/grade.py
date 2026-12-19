@@ -10,7 +10,7 @@ os.makedirs(OUT, exist_ok=True)
 
 # source file, output slug, roll bbox in original pixels (x0, y0, x1, y1)
 BBOX = (1120, 650, 4250, 2600)  # the C30 template roll, shared by every dish
-PICKS = [(s, s, BBOX) for s in ('c30', 'c31', 'c32', 'c34', 'c35')]
+PICKS = [(s, s, BBOX) for s in ('c30', 'c31', 'c32', 'c33', 'c34', 'c35')]
 ROLL_W = 0.94     # roll width as share of the square
 ROLL_CY = 0.62    # roll vertical centre as share of the square
 WORK = 1800       # working side in px
