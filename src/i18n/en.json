@@ -138,10 +138,18 @@
       "all": "All",
       "food": "Food",
       "restaurant": "Restaurant",
-      "chefs": "Chefs",
-      "events": "Events"
+      "chefs": "In the kitchen",
+      "events": "Events",
+      "drinks": "Drinks"
     },
-    "viewMore": "VIEW MORE"
+    "viewMore": "VIEW MORE",
+    "kicker": "Gallery · ギャラリー",
+    "heading": "Inside <hl>KIBI</hl>",
+    "empty": "No images in this category yet.",
+    "open": "Open image",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image"
   },
   "contact": {
     "title": "CONTACT US",
