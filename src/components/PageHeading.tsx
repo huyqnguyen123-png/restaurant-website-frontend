@@ -1,27 +1,23 @@
-// Page title in the same style as the Home sections: small red kicker,
-// serif headline with the second line in red italics.
+import { Trans } from 'react-i18next'
+
+// Page title in the same style as the Home sections: small red kicker and
+// a serif headline. The translation marks the accent word with <hl>…</hl>
+// (red italics); the title wraps naturally, so short English titles like
+// "Our story" stay on one line instead of breaking after one word.
 export default function PageHeading({
   kicker,
-  line1,
-  line2,
+  titleKey,
   className = '',
 }: {
   kicker: string
-  line1: string
-  line2?: string
+  titleKey: string
   className?: string
 }) {
   return (
     <div className={className}>
       <p className="text-primary text-xs sm:text-sm tracking-[0.3em] uppercase font-medium mb-4">{kicker}</p>
-      <h1 className="font-display text-[clamp(2.6rem,10vw,4.5rem)] leading-[1.02] text-white">
-        {line1}
-        {line2 && (
-          <>
-            <br />
-            <span className="text-primary italic">{line2}</span>
-          </>
-        )}
+      <h1 className="font-display text-[clamp(2.6rem,10vw,4.5rem)] leading-[1.05] text-white text-balance">
+        <Trans i18nKey={titleKey} components={{ hl: <span className="text-primary italic" /> }} />
       </h1>
     </div>
   )

@@ -86,8 +86,7 @@ export default function ReservationPage() {
         <div className="text-left self-center lg:-translate-y-12">
           <PageHeading
             kicker={t('reservation.kicker')}
-            line1={t('reservation.titleLine1')}
-            line2={t('reservation.titleLine2')}
+            titleKey="reservation.heading"
             className="mb-5 lg:mb-8"
           />
           <p className="text-[#9ca3af] max-w-sm text-[15px] leading-relaxed">

@@ -48,8 +48,7 @@ export default function About() {
           >
             <PageHeading
               kicker={t('about.kicker')}
-              line1={t('about.titleLine1')}
-              line2={t('about.titleLine2')}
+              titleKey="about.heading"
               className="mb-8"
             />
 

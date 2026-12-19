@@ -107,8 +107,7 @@
       "specialties": "Chef Specialties"
     },
     "kicker": "About us · 私たちの物語",
-    "titleLine1": "Our",
-    "titleLine2": "story"
+    "heading": "Our <hl>story</hl>"
   },
   "reservation": {
     "title": "RESERVE A TABLE",
@@ -131,8 +130,7 @@
     "invalidPhone": "Please enter a valid phone number.",
     "notes": "Notes",
     "kicker": "Reservation · 予約",
-    "titleLine1": "Book",
-    "titleLine2": "a table"
+    "heading": "Book a <hl>table</hl>"
   },
   "gallery": {
     "title": "OUR GALLERY",
