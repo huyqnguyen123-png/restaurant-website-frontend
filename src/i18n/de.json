@@ -11,6 +11,7 @@
     "order": "Bestellen"
   },
   "home": {
+    "heroAlt": {"sushi": "Sushi-Rollen auf einem Holzbrett", "sashimi": "Lachs-Sashimi mit Riesengarnele", "platter": "Große Sushi-Platte mit Bonsai und Trockeneisnebel"},
     "kicker": "キビの味",
     "titleLine1": "KIBI",
     "titleLine2": "GESCHMACK",

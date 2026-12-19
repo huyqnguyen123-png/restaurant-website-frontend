@@ -18,7 +18,7 @@ export default function Home() {
           </p>
           
           <h1 
-            className="text-white text-[clamp(2.25rem,11vw,3rem)] sm:text-6xl lg:text-5xl xl:text-8xl leading-[0.95] mb-4 sm:mb-6"
+            className="text-white text-[clamp(2.25rem,11vw,3rem)] sm:text-6xl lg:text-5xl xl:text-7xl 2xl:text-8xl leading-[0.95] mb-4 sm:mb-6"
             style={{ 
               fontFamily: 'var(--font-hero)',
               fontOpticalSizing: 'auto',
@@ -58,7 +58,13 @@ export default function Home() {
         </div>
 
         <div className="order-first lg:order-none -mx-5 sm:-mx-8 lg:mx-0 relative lg:h-full flex items-center justify-center lg:justify-end">
-          <HeroSlideshow images={['/Ava1.jpg', '/sushi.jpg', '/download.jpg']} />
+          <HeroSlideshow
+            slides={[
+              { src: '/hero/sushi-platter-1080.jpg', small: '/hero/sushi-platter-720.jpg', alt: t('home.heroAlt.sushi') },
+              { src: '/hero/sashimi-1080.jpg', small: '/hero/sashimi-720.jpg', alt: t('home.heroAlt.sashimi') },
+              { src: '/hero/bonsai-platter-1080.jpg', small: '/hero/bonsai-platter-720.jpg', alt: t('home.heroAlt.platter') },
+            ]}
+          />
         </div>
       </div>
     </div>

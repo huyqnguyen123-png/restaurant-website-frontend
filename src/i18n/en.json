@@ -11,6 +11,7 @@
     "order": "Order"
   },
   "home": {
+    "heroAlt": {"sushi": "Sushi rolls on a wooden board", "sashimi": "Salmon sashimi with king prawn", "platter": "Large sushi platter with bonsai and dry-ice mist"},
     "kicker": "キビの味",
     "titleLine1": "KIBI",
     "titleLine2": "FLAVOUR",
