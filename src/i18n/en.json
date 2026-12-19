@@ -60,7 +60,20 @@
       }
     },
     "altRoll": "Sushi roll with salmon, avocado and shrimp tempura",
-    "altNigiri": "Salmon nigiri, salmon rose and prawns"
+    "altNigiri": "Salmon nigiri, salmon rose and prawns",
+    "collageKicker": "Our restaurant",
+    "collageTitleLine1": "Between cherry blossoms",
+    "collageTitleLine2": "and sushi craft",
+    "collageText": "Warm wood, red accents and cherry blossoms above the tables – inside and out on our terrace. Behind the counter, every roll is rolled by hand and freshly cut.",
+    "toGallery": "View gallery",
+    "toMenu": "View menu",
+    "collage": {
+      "interior": "Dining room",
+      "warmDish": "Warm dishes",
+      "handRolled": "Hand-rolled",
+      "freshCut": "Freshly cut",
+      "terrace": "Terrace"
+    }
   },
   "menu": {
     "title": "OUR MENU",

@@ -60,7 +60,20 @@
       }
     },
     "altRoll": "Sushi-Rolle mit Lachs, Avocado und Garnelen-Tempura",
-    "altNigiri": "Lachs-Nigiri, Lachsrose und Garnelen"
+    "altNigiri": "Lachs-Nigiri, Lachsrose und Garnelen",
+    "collageKicker": "Unser Restaurant",
+    "collageTitleLine1": "Zwischen Kirschblüten",
+    "collageTitleLine2": "und Sushi-Kunst",
+    "collageText": "Warmes Holz, rote Akzente und Kirschblüten über den Tischen – drinnen wie draußen auf unserer Terrasse. Hinter der Theke wird jede Rolle von Hand gerollt und frisch geschnitten.",
+    "toGallery": "Zur Galerie",
+    "toMenu": "Zur Speisekarte",
+    "collage": {
+      "interior": "Gastraum",
+      "warmDish": "Warme Küche",
+      "handRolled": "Handgerollt",
+      "freshCut": "Frisch geschnitten",
+      "terrace": "Terrasse"
+    }
   },
   "menu": {
     "title": "UNSERE SPEISEKARTE",

@@ -9,8 +9,13 @@ import StatementBanner from './StatementBanner'
 const PHOTOS = {
   roll: { small: '/home/sushi-roll-900.jpg', large: '/home/sushi-roll-1600.jpg' },
   nigiri: { small: '/home/nigiri-shrimp-900.jpg', large: '/home/nigiri-shrimp-1600.jpg' },
-  sushiBar: '/sushi.jpg',
+  sushiBar: '/home/sushi-chef-800.jpg',
   wokKitchen: '/download.jpg',
+  interior: '/home/interior-900.jpg',
+  terrace: { small: '/home/terrace-900.jpg', large: '/home/terrace-1440.jpg' },
+  warmDish: '/home/warm-dish-800.jpg',
+  handRolled: '/home/hand-rolled-800.jpg',
+  freshCut: '/home/fresh-cut-800.jpg',
 }
 
 const STATS = [
@@ -59,10 +64,20 @@ function Intro() {
   )
 }
 
-function Photo({ src, caption, className = '' }: { src: string; caption: string; className?: string }) {
+function Photo({
+  src,
+  caption,
+  className = '',
+  aspect = 'aspect-[4/5]',
+}: {
+  src: string
+  caption: string
+  className?: string
+  aspect?: string
+}) {
   return (
     <figure className={className}>
-      <div className="overflow-hidden rounded-2xl bg-surface aspect-[4/5]">
+      <div className={`overflow-hidden rounded-2xl bg-surface ${aspect}`}>
         <img
           src={src}
           alt={caption}
@@ -125,6 +140,103 @@ function Welcome() {
             <Photo src={PHOTOS.wokKitchen} caption={t('home.captionWok')} />
           </Reveal>
         </div>
+      </div>
+    </section>
+  )
+}
+
+// Staggered photo wall of the restaurant, inspired by an editorial layout:
+// two columns on phones, three on desktop, each column starting a little
+// lower than the one before.
+function Collage() {
+  const { t } = useTranslation()
+  const tall = 'aspect-[4/5]'
+  const square = 'aspect-square'
+  const items = {
+    interior: { src: PHOTOS.interior, caption: t('home.collage.interior'), aspect: tall },
+    warmDish: { src: PHOTOS.warmDish, caption: t('home.collage.warmDish'), aspect: square },
+    handRolled: { src: PHOTOS.handRolled, caption: t('home.collage.handRolled'), aspect: square },
+    freshCut: { src: PHOTOS.freshCut, caption: t('home.collage.freshCut'), aspect: square },
+  }
+  type Key = keyof typeof items
+  // Phones: two staggered columns. Desktop: four. The terrace closes the
+  // wall as one wide photo underneath.
+  const phoneColumns: Key[][] = [
+    ['interior', 'freshCut'],
+    ['warmDish', 'handRolled'],
+  ]
+  const desktopColumns: Key[][] = [['interior'], ['warmDish'], ['handRolled'], ['freshCut']]
+
+  const renderColumns = (columns: Key[][], offsets: string[], className: string) => (
+    <div className={className}>
+      {columns.map((column, ci) => (
+        <div key={ci} className={`flex flex-col gap-4 sm:gap-6 ${offsets[ci]}`}>
+          {column.map((key, i) => (
+            <Reveal key={key} delay={(ci + i) * 0.08}>
+              <Photo {...items[key]} />
+            </Reveal>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+
+  return (
+    <section className={`${SECTION_X} py-20 sm:py-28 lg:py-36`}>
+      <div className="max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-16 items-end mb-12 sm:mb-16">
+          <div>
+            <Reveal>
+              <Kicker className="mb-4">{t('home.collageKicker')}</Kicker>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h2 className="font-display text-[clamp(2.4rem,9vw,4rem)] leading-[1.02] text-white">
+                {t('home.collageTitleLine1')}
+                <br />
+                <span className="text-primary italic">{t('home.collageTitleLine2')}</span>
+              </h2>
+            </Reveal>
+          </div>
+          <Reveal delay={0.2}>
+            <p className="text-gray-400 text-[15px] sm:text-base leading-relaxed max-w-[52ch]">{t('home.collageText')}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/gallery"
+                className="group inline-flex items-center gap-3 h-12 px-6 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-sm font-semibold transition-colors"
+              >
+                {t('home.toGallery')}
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+              <Link
+                to="/menu"
+                className="group inline-flex items-center gap-3 h-12 px-6 rounded-full text-sm font-semibold text-primary hover:text-white transition-colors"
+              >
+                {t('home.toMenu')}
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+
+        {renderColumns(phoneColumns, ['', 'mt-12'], 'grid grid-cols-2 gap-4 sm:gap-6 lg:hidden')}
+        {renderColumns(desktopColumns, ['', 'mt-20', 'mt-8', 'mt-28'], 'hidden lg:grid grid-cols-4 gap-6 items-start')}
+
+        <Reveal className="mt-4 sm:mt-6 lg:mt-10">
+          <figure>
+            <div className="overflow-hidden rounded-2xl bg-surface aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
+              <img
+                src={PHOTOS.terrace.large}
+                srcSet={`${PHOTOS.terrace.small} 900w, ${PHOTOS.terrace.large} 1440w`}
+                sizes="(min-width: 1024px) 70vw, 100vw"
+                alt={t('home.collage.terrace')}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-105"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs tracking-[0.2em] uppercase text-gray-500">{t('home.collage.terrace')}</figcaption>
+          </figure>
+        </Reveal>
       </div>
     </section>
   )
@@ -197,6 +309,7 @@ export default function HomeSections() {
         lines={t('home.statement1', { returnObjects: true }) as string[]}
       />
       <Welcome />
+      <Collage />
       <StatementBanner
         image={PHOTOS.nigiri}
         alt={t('home.altNigiri')}
