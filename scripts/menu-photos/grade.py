@@ -1,0 +1,134 @@
+"""Menu photo pipeline: square crop with the roll placed identically, white
+studio wall replaced by a dark backdrop, plate-neutral white balance, then one
+shared colour grade. Usage: grade.py RAW_DIR OUT_DIR [debug]"""
+import sys, os
+import numpy as np, cv2
+
+RAW, OUT = sys.argv[1], sys.argv[2]
+DEBUG = len(sys.argv) > 3
+os.makedirs(OUT, exist_ok=True)
+
+# source file, output slug, roll bbox in original pixels (x0, y0, x1, y1)
+PICKS = [
+    ('C30',   'c30', (1120, 650, 4250, 2600)),
+    ('C31.1', 'c31', (1530, 1150, 3720, 2420)),
+    ('C32.1', 'c32', (1300, 900, 3720, 2710)),
+    ('C34',   'c34', (950, 680, 3800, 2700)),
+    ('C35',   'c35', (650, 475, 4380, 2295)),
+]
+ROLL_W = 0.80     # roll width as share of the square
+ROLL_CY = 0.62    # roll vertical centre as share of the square
+WORK = 1800       # working side in px
+FINAL = 1200
+
+
+def wall_mask(img):
+    """Bright, low-saturation regions touching the frame edge = studio wall/table."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    s, v = hsv[..., 1].astype(np.float32) / 255, hsv[..., 2].astype(np.float32) / 255
+    # wall is smooth; rice is grainy -> local std on V separates them
+    mu = cv2.blur(v, (9, 9)); sd = np.sqrt(np.maximum(cv2.blur(v * v, (9, 9)) - mu * mu, 0))
+    cand = ((v > 0.50) & (s < 0.16) & (sd < 0.03)).astype(np.uint8)
+    cand = cv2.morphologyEx(cand, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, lab = cv2.connectedComponents(cand, connectivity=4)
+    edge = set(np.unique(np.concatenate([lab[0], lab[:, 0], lab[:, -1]]))) - {0}
+    areas = np.bincount(lab.ravel())
+    edge = {e for e in edge if areas[e] > 0.004 * lab.size}
+    m = np.isin(lab, list(edge)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    # grow slightly over the bright rim halo of the plate, then feather
+    m = cv2.dilate(m, np.ones((5, 5), np.uint8))
+    return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 3)
+
+
+def place(img, mask, bbox):
+    """Cut the square around the roll; pad top with backdrop, other sides by mirroring."""
+    x0, y0, x1, y1 = bbox
+    side = (x1 - x0) / ROLL_W
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    side = int(side)
+    H, W = img.shape[:2]
+    X0 = int(cx - side / 2)
+    Y0 = min(int(cy - ROLL_CY * side), H - side)  # never extend below the frame
+    pt, pb = max(0, -Y0), max(0, Y0 + side - H)
+    pl, pr = max(0, -X0), max(0, X0 + side - W)
+    big = cv2.copyMakeBorder(img, pt, pb, pl, pr, cv2.BORDER_REFLECT)
+    bm = cv2.copyMakeBorder(mask, pt, pb, pl, pr, cv2.BORDER_REFLECT)
+    if pt:
+        bm[:pt] = 1.0  # above the original frame is all backdrop
+    if pb:  # soften the mirrored seam at the bottom
+        seam = H + pt
+        band = big[seam - 40:seam + 40].copy()
+        big[seam - 40:seam + 40] = cv2.GaussianBlur(band, (0, 0), 6)
+    c = big[Y0 + pt:Y0 + pt + side, X0 + pl:X0 + pl + side]
+    m = bm[Y0 + pt:Y0 + pt + side, X0 + pl:X0 + pl + side]
+    return c, m
+
+
+def grade(img, mask):
+    f = img.astype(np.float32) / 255
+    lum = f @ np.array([0.114, 0.587, 0.299], np.float32)
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    sat = hsv[..., 1] / 255.0
+    fg = mask < 0.05
+    # 1. white balance on the neutral granite plate
+    plate = fg & (sat < 0.15) & (lum > 0.12) & (lum < 0.5)
+    mean = f[plate].mean(0)
+    gain = mean.mean() / mean
+    f *= gain * np.array([0.955, 1.0, 1.04], np.float32)  # BGR: slightly warm
+    # 2. exposure: rice highlights to a common level
+    lum = f @ np.array([0.114, 0.587, 0.299], np.float32)
+    hi = np.percentile(lum[fg], 99.0)
+    f *= 0.93 / hi
+    f = np.clip(f, 0, 1)
+    # 3. tone curve: deeper shadows, gentle S
+    x = f
+    s = x * x * (3 - 2 * x)
+    f = x + 0.45 * (s - x)
+    f = np.power(f, 1.12)
+    # 4. local contrast (clarity)
+    lum = f @ np.array([0.114, 0.587, 0.299], np.float32)
+    blur = cv2.GaussianBlur(lum, (0, 0), 25)
+    f += (0.30 * (lum - blur))[..., None]
+    # 5. saturation / vibrance
+    lum = f @ np.array([0.114, 0.587, 0.299], np.float32)
+    chroma = np.abs(f - lum[..., None]).max(-1, keepdims=True)
+    k = 1.22 + 0.25 * (1 - np.clip(chroma * 4, 0, 1))
+    f = lum[..., None] + (f - lum[..., None]) * k
+    f = np.clip(f, 0, 1)
+    # 6b. defringe: wall light spilling onto the subject edge -> pull in the dark
+    sub = (mask < 0.97).astype(np.uint8)
+    dist = cv2.distanceTransform(sub, cv2.DIST_L2, 5)
+    wf = np.clip(1 - dist / 14, 0, 1) * sub * np.clip((0.25 - sat) / 0.1, 0, 1)
+    wf = cv2.GaussianBlur(wf.astype(np.float32), (0, 0), 1.5)[..., None]
+    dark = cv2.erode(f, np.ones((11, 11), np.uint8))
+    f = f * (1 - wf) + dark * wf
+    # 6. replace wall with a dark backdrop, soft gradient
+    h, w = f.shape[:2]
+    yy = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    back = (0.035 + 0.05 * yy) * np.array([0.92, 0.97, 1.0], np.float32)
+    m = mask[..., None]
+    f = f * (1 - m) + back * m
+    # 7. vignette
+    Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((X - w / 2) / (w / 2)) ** 2 + ((Y - h * 0.56) / (h / 2)) ** 2)
+    f *= (1 - 0.38 * np.clip(r - 0.45, 0, 1) ** 1.5)[..., None]
+    return (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+for src, slug, bbox in PICKS:
+    img = cv2.imread(f'{RAW}/{src}.JPG')
+    side = (bbox[2] - bbox[0]) / ROLL_W
+    s = WORK / side
+    img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    bb = tuple(int(v * s) for v in bbox)
+    mask = wall_mask(img)
+    crop, m = place(img, mask, bb)
+    out = grade(crop, m)
+    out = cv2.resize(out, (FINAL, FINAL), interpolation=cv2.INTER_AREA)
+    sharp = cv2.GaussianBlur(out, (0, 0), 1.0)
+    out = cv2.addWeighted(out, 1.25, sharp, -0.25, 0)
+    cv2.imwrite(f'{OUT}/{slug}.jpg', out, [cv2.IMWRITE_JPEG_QUALITY, 86, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
+    if DEBUG:
+        cv2.imwrite(f'{OUT}/{slug}-mask.jpg', cv2.resize((m * 255).astype(np.uint8), (600, 600)))
+    print(slug, os.path.getsize(f'{OUT}/{slug}.jpg') // 1024, 'KB')
