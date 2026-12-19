@@ -16,7 +16,51 @@
     "titleLine2": "GESCHMACK",
     "description": "Erleben Sie eine kulinarische Reise durch Asien, bei der authentische Aromen, handgefertigtes Sushi und sorgfältig ausgewählte Premium-Zutaten zu einem unvergesslichen Genusserlebnis verschmelzen.",
     "makeReservation": "Tisch reservieren",
-    "orderOnline": "Online bestellen"
+    "orderOnline": "Online bestellen",
+    "introKicker": "Willkommen · ようこそ",
+    "intro": "<hl>KIBI</hl> ist asiatische Fusionsküche in <hl>Offenbach</hl>, nur wenige Minuten vom Main entfernt. Zwischen winkenden <hl>Maneki-neko</hl> und Kirschblüten an der Decke servieren wir Sushi und warme Gerichte – frisch zubereitet von einem jungen, engagierten Team.",
+    "statement1Kicker": "芸術 · Präsentation",
+    "statement1": [
+      "Jedes Gericht",
+      "ein kleines",
+      "Kunstwerk"
+    ],
+    "statement2Kicker": "新鮮 · Frische",
+    "statement2": [
+      "Frisch.",
+      "Handgemacht.",
+      "Mit Liebe."
+    ],
+    "welcomeKicker": "Unsere Küche",
+    "welcomeTitleLine1": "Europa trifft",
+    "welcomeTitleLine2": "Asien",
+    "welcomeText": "Wir bringen unseren eigenen Stil der europäisch-asiatischen Kochkunst auf den Teller. Unsere Speisekarte wechselt regelmäßig – Qualität, Frische und eine stilvolle Präsentation stehen dabei immer im Mittelpunkt.",
+    "welcomeQuote": "Liebe geht durch den Magen – bei uns gehen Essen, Liebe und stilvolle Präsentation Hand in Hand.",
+    "welcomeQuoteBy": "Team KIBI",
+    "ourStory": "Unsere Geschichte",
+    "captionSushi": "Sushi-Bar",
+    "captionWok": "Wok-Küche",
+    "experiencesKicker": "Für jeden Anlass",
+    "experiencesTitle": "So genießen Sie KIBI",
+    "experiences": {
+      "dineIn": {
+        "title": "Im Restaurant",
+        "text": "Romantisch zu zweit, gesellig in der Gruppe oder spontan mit der Familie – wir freuen uns auf Ihren Besuch.",
+        "cta": "Tisch reservieren"
+      },
+      "pickup": {
+        "title": "Zum Abholen",
+        "text": "Online bestellen und Ihr Essen frisch zubereitet bei uns abholen.",
+        "cta": "Online bestellen"
+      },
+      "catering": {
+        "title": "Catering",
+        "text": "Sie feiern zu Hause? Für besondere Anlässe bieten wir einen Catering-Service an.",
+        "cta": "Anfrage senden"
+      }
+    },
+    "altRoll": "Sushi-Rolle mit Lachs, Avocado und Garnelen-Tempura",
+    "altNigiri": "Lachs-Nigiri, Lachsrose und Garnelen"
   },
   "menu": {
     "title": "UNSERE SPEISEKARTE",
@@ -144,5 +188,12 @@
     "privacy": "Datenschutz",
     "formNotice": "Ihre Angaben verwenden wir nur zur Bearbeitung. Mehr dazu in der",
     "privacyLink": "Datenschutzerklärung"
+  },
+  "footer": {
+    "tagline": "Sushi und asiatische Fusionsküche im Herzen von Offenbach.",
+    "address": "Adresse",
+    "directions": "Route planen",
+    "contact": "Kontakt",
+    "hours": "Öffnungszeiten"
   }
 }

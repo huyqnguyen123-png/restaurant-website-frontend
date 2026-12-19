@@ -16,7 +16,51 @@
     "titleLine2": "FLAVOUR",
     "description": "Embark on a culinary journey across Asia, where authentic flavors, handcrafted sushi, and premium ingredients come together in every dish.",
     "makeReservation": "Book a table",
-    "orderOnline": "Order online"
+    "orderOnline": "Order online",
+    "introKicker": "Welcome · ようこそ",
+    "intro": "<hl>KIBI</hl> is Asian fusion cuisine in <hl>Offenbach</hl>, just minutes from the river Main. Between waving <hl>maneki-neko</hl> and cherry blossoms on the ceiling, we serve sushi and warm dishes – freshly prepared by a young, dedicated team.",
+    "statement1Kicker": "芸術 · Presentation",
+    "statement1": [
+      "Every dish",
+      "a little",
+      "work of art"
+    ],
+    "statement2Kicker": "新鮮 · Freshness",
+    "statement2": [
+      "Fresh.",
+      "Handmade.",
+      "With love."
+    ],
+    "welcomeKicker": "Our kitchen",
+    "welcomeTitleLine1": "Europe meets",
+    "welcomeTitleLine2": "Asia",
+    "welcomeText": "We put our own style of European-Asian cooking on the plate. Our menu changes regularly – quality, freshness and stylish presentation always come first.",
+    "welcomeQuote": "Love goes through the stomach – with us, food, love and stylish presentation go hand in hand.",
+    "welcomeQuoteBy": "Team KIBI",
+    "ourStory": "Our story",
+    "captionSushi": "Sushi bar",
+    "captionWok": "Wok kitchen",
+    "experiencesKicker": "For every occasion",
+    "experiencesTitle": "Ways to enjoy KIBI",
+    "experiences": {
+      "dineIn": {
+        "title": "Dine in",
+        "text": "A romantic dinner for two, a night out with friends or a spontaneous family evening – we look forward to your visit.",
+        "cta": "Book a table"
+      },
+      "pickup": {
+        "title": "Pick up",
+        "text": "Order online and collect your food freshly prepared.",
+        "cta": "Order online"
+      },
+      "catering": {
+        "title": "Catering",
+        "text": "Celebrating at home? We offer a catering service for special occasions.",
+        "cta": "Send a request"
+      }
+    },
+    "altRoll": "Sushi roll with salmon, avocado and shrimp tempura",
+    "altNigiri": "Salmon nigiri, salmon rose and prawns"
   },
   "menu": {
     "title": "OUR MENU",
@@ -144,5 +188,12 @@
     "privacy": "Privacy policy",
     "formNotice": "We only use your details to process this. Learn more in our",
     "privacyLink": "privacy policy"
+  },
+  "footer": {
+    "tagline": "Sushi and Asian fusion cuisine in the heart of Offenbach.",
+    "address": "Address",
+    "directions": "Get directions",
+    "contact": "Contact",
+    "hours": "Opening hours"
   }
 }

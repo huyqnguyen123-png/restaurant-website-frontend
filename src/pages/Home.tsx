@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import HeroSlideshow from '../components/HeroSlideshow'
+import HomeSections from '../components/home/HomeSections'
 
 export default function Home() {
   const { t } = useTranslation()
 
   return (
-    // Phones: photo first, edge to edge right under the header, then the
-    // text and buttons. Desktop: text left, photo right (unchanged).
+    <>
+    {/* Phones: photo first, edge to edge right under the header, then the
+        text and buttons. Desktop: text left, photo right (unchanged). */}
     <div className="bg-background w-full lg:h-[calc(100vh-100px)] flex lg:items-center px-5 sm:px-8 lg:px-16 pb-10 sm:pb-12 lg:py-0 overflow-hidden">
       <div className="grid lg:grid-cols-[0.85fr_1fr] xl:grid-cols-[1.1fr_1.4fr] gap-4 sm:gap-10 lg:gap-6 xl:gap-12 lg:items-center w-full lg:h-[85%] max-w-[1600px] mx-auto">
         <div className="text-left z-10 flex flex-col justify-center">
@@ -60,5 +62,8 @@ export default function Home() {
         </div>
       </div>
     </div>
+
+    <HomeSections />
+    </>
   )
 }

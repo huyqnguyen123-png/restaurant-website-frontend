@@ -121,12 +121,17 @@ export default function Datenschutz() {
         </p>
       </LegalSection>
 
-      <LegalSection title="7. Links zu sozialen Netzwerken">
+      <LegalSection title="7. Links zu sozialen Netzwerken und Kartendiensten">
         <p>
           Auf unserer Website verlinken wir auf unser Instagram-Profil. Es handelt sich um einen
           einfachen Link; Daten werden erst an Instagram (Meta Platforms Ireland Limited)
           übermittelt, wenn Sie den Link anklicken und die Seite von Instagram aufrufen. Dort gilt
           die Datenschutzerklärung von Instagram.
+        </p>
+        <p>
+          Für die Routenplanung verlinken wir auf Google Maps (Google Ireland Limited). Auch hier
+          werden Daten erst an Google übermittelt, wenn Sie den Link anklicken; dort gilt die
+          Datenschutzerklärung von Google.
         </p>
       </LegalSection>
 

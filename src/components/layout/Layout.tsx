@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import Sidebar from './Sidebar'
 import MobileNav from './MobileNav'
+import Footer from './Footer'
 import { useCart } from '../../context/useCart'
 
 export default function Layout() {
@@ -103,6 +104,7 @@ export default function Layout() {
               <Outlet />
             </motion.div>
           </AnimatePresence>
+          <Footer extraBottomSpace={location.pathname.startsWith('/order')} />
         </main>
       </div>
     </div>
