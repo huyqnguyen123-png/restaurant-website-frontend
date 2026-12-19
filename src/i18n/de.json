@@ -105,7 +105,10 @@
       "ingredients": "Erlesene Zutaten",
       "customers": "Zufriedene Kunden",
       "specialties": "Spezialitäten des Chefs"
-    }
+    },
+    "kicker": "Über uns · 私たちの物語",
+    "titleLine1": "Unsere",
+    "titleLine2": "Geschichte"
   },
   "reservation": {
     "title": "TISCH RESERVIEREN",
@@ -126,7 +129,10 @@
     "closedOnDate": "Ungültiges Datum — an diesem Tag haben wir geschlossen.",
     "confirmButton": "RESERVIERUNG BESTÄTIGEN",
     "invalidPhone": "Bitte geben Sie eine gültige Telefonnummer ein.",
-    "notes": "Anmerkungen"
+    "notes": "Anmerkungen",
+    "kicker": "Reservierung · 予約",
+    "titleLine1": "Tisch",
+    "titleLine2": "reservieren"
   },
   "gallery": {
     "title": "UNSERE GALERIE",

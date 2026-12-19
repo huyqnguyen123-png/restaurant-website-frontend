@@ -105,7 +105,10 @@
       "ingredients": "Premium Ingredients",
       "customers": "Happy Customers",
       "specialties": "Chef Specialties"
-    }
+    },
+    "kicker": "About us · 私たちの物語",
+    "titleLine1": "Our",
+    "titleLine2": "story"
   },
   "reservation": {
     "title": "RESERVE A TABLE",
@@ -126,7 +129,10 @@
     "closedOnDate": "Invalid date — we are closed on this day.",
     "confirmButton": "CONFIRM RESERVATION",
     "invalidPhone": "Please enter a valid phone number.",
-    "notes": "Notes"
+    "notes": "Notes",
+    "kicker": "Reservation · 予約",
+    "titleLine1": "Book",
+    "titleLine2": "a table"
   },
   "gallery": {
     "title": "OUR GALLERY",

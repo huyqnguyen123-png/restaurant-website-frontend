@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import PageHeading from '../components/PageHeading'
 import { motion } from 'framer-motion'
 
 // Updated stats to match the reference design
@@ -45,12 +46,12 @@ export default function About() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <p className="text-red-600 font-bold text-sm lg:text-base mb-2 tracking-widest uppercase">
-              {t('私たちの物語')}
-            </p>
-            <h1 className="font-display text-4xl lg:text-5xl font-bold mb-8 tracking-wider uppercase text-white">
-              {t('about.title', 'Our Story')}
-            </h1>
+            <PageHeading
+              kicker={t('about.kicker')}
+              line1={t('about.titleLine1')}
+              line2={t('about.titleLine2')}
+              className="mb-8"
+            />
 
             <div className="text-gray-400 leading-relaxed space-y-6">
               <p>{t('about.paragraph1')}</p>

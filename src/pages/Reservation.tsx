@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import PageHeading from '../components/PageHeading'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { reservationApi } from '../api/reservationApi'
@@ -83,18 +84,12 @@ export default function ReservationPage() {
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 max-w-6xl mx-auto items-center w-full">
 
         <div className="text-left self-center lg:-translate-y-12">
-          <p className="text-[#CC1C1C] text-sm tracking-[0.25em] font-medium mb-3 lg:mb-4 uppercase">
-            予約する
-          </p>
-          <h1 
-            className="text-white text-4xl sm:text-5xl lg:text-[4rem] leading-[1.1] mb-4 lg:mb-8 uppercase tracking-wide max-w-md"
-            style={{ 
-              fontFamily: '"Oswald", "Bebas Neue", "Arial Narrow", sans-serif',
-              fontStretch: 'condensed'
-            }}
-          >
-            {t('reservation.title')}
-          </h1>
+          <PageHeading
+            kicker={t('reservation.kicker')}
+            line1={t('reservation.titleLine1')}
+            line2={t('reservation.titleLine2')}
+            className="mb-5 lg:mb-8"
+          />
           <p className="text-[#9ca3af] max-w-sm text-[15px] leading-relaxed">
             {t('reservation.description')}
           </p>
