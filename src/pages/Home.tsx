@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import HeroSlideshow from '../components/HeroSlideshow'
 import HomeSections from '../components/home/HomeSections'
+import WithJapanese from '../components/WithJapanese'
 
 export default function Home() {
   const { t } = useTranslation()
@@ -14,7 +15,7 @@ export default function Home() {
       <div className="grid lg:grid-cols-[0.85fr_1fr] xl:grid-cols-[1.1fr_1.4fr] gap-4 sm:gap-10 lg:gap-6 xl:gap-12 lg:items-center w-full lg:h-[85%] max-w-[1600px] mx-auto">
         <div className="text-left z-10 flex flex-col justify-center">
           <p className="text-[#CC1C1C] text-xs md:text-sm lg:text-base tracking-[0.25em] font-medium mb-1 lg:mb-0 uppercase">
-            {t('home.kicker')}
+            <WithJapanese text={t('home.kicker')} />
           </p>
           
           <h1 

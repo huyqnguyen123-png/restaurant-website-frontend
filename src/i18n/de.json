@@ -20,13 +20,13 @@
     "orderOnline": "Online bestellen",
     "introKicker": "Willkommen · ようこそ",
     "intro": "<hl>KIBI</hl> ist asiatische Fusionsküche in <hl>Offenbach</hl>, nur wenige Minuten vom Main entfernt. Zwischen winkenden <hl>Maneki-neko</hl> und Kirschblüten an der Decke servieren wir Sushi und warme Gerichte – frisch zubereitet von einem jungen, engagierten Team.",
-    "statement1Kicker": "芸術 · Präsentation",
+    "statement1Kicker": "盛り付け · Präsentation",
     "statement1": [
       "Jedes Gericht",
       "ein kleines",
       "Kunstwerk"
     ],
-    "statement2Kicker": "新鮮 · Frische",
+    "statement2Kicker": "新鮮さ · Frische",
     "statement2": [
       "Frisch.",
       "Handgemacht.",
@@ -131,7 +131,7 @@
     "confirmButton": "Reservierung bestätigen",
     "invalidPhone": "Bitte geben Sie eine gültige Telefonnummer ein.",
     "notes": "Anmerkungen",
-    "kicker": "Reservierung · 予約",
+    "kicker": "Reservierung · ご予約",
     "heading": "Tisch <hl>reservieren</hl>"
   },
   "gallery": {

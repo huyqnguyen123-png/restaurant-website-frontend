@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import WithJapanese from '../WithJapanese'
 
 // Full-width food photo with a large, staggered headline on top of it.
 // The photo slowly settles from a slight zoom as it comes into view.
@@ -54,7 +55,7 @@ export default function StatementBanner({
             right ? 'text-right' : ''
           }`}
         >
-          {kicker}
+          <WithJapanese text={kicker} />
         </motion.p>
         <h2
           className={`font-display text-white text-[clamp(2.9rem,13vw,8rem)] leading-[0.95] font-medium drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)] ${

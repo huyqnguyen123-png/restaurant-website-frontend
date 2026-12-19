@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Trans, useTranslation } from 'react-i18next'
 import Reveal from './Reveal'
 import StatementBanner from './StatementBanner'
+import WithJapanese from '../WithJapanese'
 
 // All photos used below the hero, in one place, so they are easy to swap
 // once more photos of the restaurant are available.
@@ -29,7 +30,7 @@ const SECTION_X = 'px-5 sm:px-8 lg:px-16'
 function Kicker({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <p className={`text-primary text-xs sm:text-sm tracking-[0.3em] uppercase font-medium ${className}`}>
-      {children}
+      {typeof children === 'string' ? <WithJapanese text={children} /> : children}
     </p>
   )
 }

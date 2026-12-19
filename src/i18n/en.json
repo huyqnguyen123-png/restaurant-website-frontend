@@ -20,13 +20,13 @@
     "orderOnline": "Order online",
     "introKicker": "Welcome · ようこそ",
     "intro": "<hl>KIBI</hl> is Asian fusion cuisine in <hl>Offenbach</hl>, just minutes from the river Main. Between waving <hl>maneki-neko</hl> and cherry blossoms on the ceiling, we serve sushi and warm dishes – freshly prepared by a young, dedicated team.",
-    "statement1Kicker": "芸術 · Presentation",
+    "statement1Kicker": "盛り付け · Presentation",
     "statement1": [
       "Every dish",
       "a little",
       "work of art"
     ],
-    "statement2Kicker": "新鮮 · Freshness",
+    "statement2Kicker": "新鮮さ · Freshness",
     "statement2": [
       "Fresh.",
       "Handmade.",
@@ -131,7 +131,7 @@
     "confirmButton": "Confirm reservation",
     "invalidPhone": "Please enter a valid phone number.",
     "notes": "Notes",
-    "kicker": "Reservation · 予約",
+    "kicker": "Reservation · ご予約",
     "heading": "Book a <hl>table</hl>"
   },
   "gallery": {
