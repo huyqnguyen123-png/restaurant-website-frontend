@@ -16,7 +16,7 @@ const DINE_IN_ONLY_ITEMS = ['Vietnamese Ca Phe', 'Green Tea', 'Jasmine Tea', 'Ho
 // English name ("C30 Salmon Crunchy (Big, 10 pcs)" -> c30.jpg). Every size of
 // a dish (small/big) shares the same photo. Add a code here when its photo
 // is added to the folder.
-const MENU_PHOTO_CODES = new Set(['C30', 'C31', 'C32', 'C34', 'C35'])
+const MENU_PHOTO_CODES = new Set(['C30', 'C31', 'C32', 'C33', 'C34', 'C35'])
 
 function menuCode(item: MenuItem): string | null {
   const match = item.nameEn.trim().match(/^([A-Za-z]{1,2}\d{1,3})\b/)
