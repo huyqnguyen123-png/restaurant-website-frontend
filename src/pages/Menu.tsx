@@ -168,7 +168,7 @@ function MenuCardBody({ item, name, description }: { item: MenuItem; name: strin
     <>
       <div className="aspect-square bg-surface-light flex items-center justify-center">
         {item.imageUrl ? (
-          <img src={item.imageUrl} alt={name} className="w-full h-full object-cover" />
+          <img src={item.imageUrl} alt={name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         ) : (
           <span className="text-gray-600 text-xs">No image</span>
         )}

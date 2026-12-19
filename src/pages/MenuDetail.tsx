@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { menuApi } from '../api/menuApi'
 import type { MenuItem } from '../types/menu'
 import { useCart } from '../context/useCart'
-import { isTakeawayAvailable } from '../utils/menuRules'
+import { isTakeawayAvailable, withMenuPhoto } from '../utils/menuRules'
 
 export default function MenuDetail() {
   const { id } = useParams<{ id: string }>()
@@ -20,7 +20,7 @@ export default function MenuDetail() {
     if (!id) return
     menuApi
       .getById(Number(id))
-      .then(setItem)
+      .then((data) => setItem(withMenuPhoto(data)))
       .finally(() => setLoading(false))
   }, [id])
 
